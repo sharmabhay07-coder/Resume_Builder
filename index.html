@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, black, blue);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        form {
+            margin: 40px auto;
+            background: #fff;
+            padding: 20px 40px;
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid;
+            border-radius: 8px;
+            color: blue;
+        }
+
+        form h1 {
+            text-align: center;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border-color: #f2f0f0;
+            color: rgb(27, 27, 150);
+        }
+
+        button {
+            padding: 8px 14px;
+            border-radius: 5px;
+            background-color: blue;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: rgb(6, 6, 146);
+        }
+
+        .resume {
+            position: relative;
+            margin: 30px auto;
+            max-width: 900px;
+            display: flex;
+            background: #ffffff;
+            box-shadow: -5px -15px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .left {
+            width: 35%;
+            background: #3e3bd0;
+            padding: 25px;
+        }
+
+        .right {
+            width: 65%;
+            padding: 25px;
+        }
+
+        .field-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .remove-btn {
+            background: crimson;
+            padding: 6px 10px;
+        }
+
+        /* Responsive code */
+        /* ---------- Tablets ---------- */
+        @media (max-width: 1024px) {
+
+            form {
+                width: 95%;
+                margin: 30px auto;
+                padding: 25px 30px;
+            }
+
+            .resume {
+
+                width: 95%;
+                margin: 30px auto;
+            }
+
+            .left {
+                width: 35%;
+            }
+
+            .right {
+                width: 65%;
+            }
+        }
+
+        /* ---------- Mobile ---------- */
+        @media (max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            form {
+                width: 100%;
+                margin: 20px auto;
+                padding: 20px;
+            }
+
+            input {
+                width: 100%;
+            }
+
+            .resume {
+                flex-direction: column;
+                width: 100%;
+                margin: 20px auto;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .profile-img {
+                text-align: center;
+            }
+
+            .profile-img img {
+                margin: 0 auto;
+            }
+
+            .field-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .field-row button {
+                width: fit-content;
+            }
+
+            .username {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="resumeForm">
+
+        <h1>Resume Builder</h1>
+
+        <h3>Name:</h3>
+        <input type="text" id="name" required>
+
+        <h3>Phone:</h3>
+        <input type="tel" id="phone" required>
+
+        <h3>Email:</h3>
+        <input type="email" id="email" required>
+
+        <h3>Address:</h3>
+        <input type="text" id="address">
+
+        <h3>Description:</h3>
+        <input type="text" id="description">
+
+        <h3>Education:</h3>
+        <div id="education-container">
+            <div class="field-row">
+                <input type="text" name="education">
+                <button type="button" id="added">+</button>
+            </div>
+        </div>
+
+        <h3>Skills:</h3>
+        <input type="text" id="skill" placeholder="HTML, CSS, JS">
+
+        <h3>Experience:</h3>
+        <div id="experience-container">
+            <div class="field-row">
+                <input type="text" name="experience">
+                <button type="button" id="addex">+</button>
+            </div>
+        </div>
+
+        <h3>Image:</h3>
+        <input type="file" id="image">
+
+        <br><br>
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <script src="resume.js"></script>
+</body>
+
+</html>
